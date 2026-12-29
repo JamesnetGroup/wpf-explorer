@@ -37,6 +37,7 @@ namespace WpfExplorer.Support.Local.Helpers
 
             foreach (DriveInfo drive in DriveInfo.GetDrives())
             {
+                if (!drive.IsReady) continue;
                 var name = $"{drive.VolumeLabel} ({drive.RootDirectory.FullName.Replace("\\", "")})";
                 roots.Add(CreateFolderInfo(1, name, IconType.MicrosoftWindows, drive.Name));
             }
